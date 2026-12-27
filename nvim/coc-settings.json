@@ -5,6 +5,12 @@
       "rootPatterns": ["go.mod"],
       "trace.server": "verbose",
       "filetypes": ["go"]
+    },
+    "wesl": {
+      "command": "wgsl-analyzer",
+      "filetypes": ["wesl"],
+      "rootPatterns": ["wesl.toml"],
+      "requireRootPattern": true
     }
   },
   "coc.source.emoji.filetypes": ["markdown", "asciidoc", "html", "conf"],

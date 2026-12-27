@@ -3,7 +3,7 @@ require("obsidian").setup({
         -- First one will be selected by default
         {name = "perso", path = "~/Dropbox/obsidian/perso"},
         {name = "vibe-coding", path = "~/projets/perso/budgeteen"},
-        {name = "bevy-spritesim", path = "~/projets/perso/bevy-spritesim"},
+        {name = "les-aventures-de-michel", path = "~/projets/perso/les-aventures-de-michel/les-aventures-de-michel-obsidian"},
         {name = "gt-software", path = "~/obsidian/GT Software"}
     },
     daily_notes = {

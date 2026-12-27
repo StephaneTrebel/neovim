@@ -1,0 +1,121 @@
+{
+  "plugins": {
+    "VisIncr": {
+      "rev": "13e8538cf332fd131ebb60422b4a01d69078794b",
+      "src": "https://github.com/vim-scripts/VisIncr"
+    },
+    "coc.nvim": {
+      "rev": "6bfddcad5660c38eadc6896f2d788f2158ae2f0a",
+      "src": "https://github.com/neoclide/coc.nvim"
+    },
+    "editorconfig-vim": {
+      "rev": "c0227885a06b155d5aa5465e08b9800e8c939f70",
+      "src": "https://github.com/editorconfig/editorconfig-vim"
+    },
+    "emmet-vim": {
+      "rev": "92ef2f74f4093edc99db5e9e4cf7e40116a85bd6",
+      "src": "https://github.com/mattn/emmet-vim"
+    },
+    "gruvbox.nvim": {
+      "rev": "154eb5ff5b96d0641307113fa385eaf0d36d9796",
+      "src": "https://github.com/ellisonleao/gruvbox.nvim"
+    },
+    "jsdoc-syntax.vim": {
+      "rev": "b9caf51ed542b1c17ca8c6385db69d87941d9444",
+      "src": "https://github.com/othree/jsdoc-syntax.vim"
+    },
+    "markdown-preview.nvim": {
+      "rev": "a923f5fc5ba36a3b17e289dc35dc17f66d0548ee",
+      "src": "https://github.com/iamcco/markdown-preview.nvim"
+    },
+    "neoformat": {
+      "rev": "9d95e5ca3ab263363758d5b1d7a174a30556ab2d",
+      "src": "https://github.com/sbdchd/neoformat"
+    },
+    "nerdcommenter": {
+      "rev": "a462bbda1e26f44fb3d3eb9d9d1c6a07aa98e665",
+      "src": "https://github.com/scrooloose/nerdcommenter"
+    },
+    "nerdtree": {
+      "rev": "690d061b591525890f1471c6675bcb5bdc8cdff9",
+      "src": "https://github.com/scrooloose/nerdtree"
+    },
+    "nerdtree-buffer-ops": {
+      "rev": "49ef5873c9b432300a705a91acc1be1bd746140d",
+      "src": "https://github.com/PhilRunninger/nerdtree-buffer-ops"
+    },
+    "obsidian.nvim": {
+      "rev": "726b60c89f4bafef267a714ea1faa1335bdd414a",
+      "src": "https://github.com/epwalsh/obsidian.nvim"
+    },
+    "plenary.nvim": {
+      "rev": "74b06c6c75e4eeb3108ec01852001636d85a932b",
+      "src": "https://github.com/nvim-lua/plenary.nvim"
+    },
+    "rustaceanvim": {
+      "rev": "a60811ae6054ba981cb4693aaecd715dea783327",
+      "src": "https://github.com/mrcjkb/rustaceanvim",
+      "version": "9.0.0 - 10.0.0"
+    },
+    "smear-cursor.nvim": {
+      "rev": "9e9378d6ee34bb3782e0e8c63d9ec8ca618b479b",
+      "src": "https://github.com/sphamba/smear-cursor.nvim"
+    },
+    "telescope.nvim": {
+      "rev": "7d324792b7943e4aa16ad007212e6acc6f9fe335",
+      "src": "https://github.com/nvim-telescope/telescope.nvim"
+    },
+    "typescript-vim": {
+      "rev": "4740441db1e070ef8366c888c658000dd032e4cb",
+      "src": "https://github.com/leafgarland/typescript-vim"
+    },
+    "vim-abolish": {
+      "rev": "dcbfe065297d31823561ba787f51056c147aa682",
+      "src": "https://github.com/tpope/vim-abolish"
+    },
+    "vim-airline": {
+      "rev": "f02ddb633868d0b1e83f2612b5b25ef1ecd210db",
+      "src": "https://github.com/vim-airline/vim-airline"
+    },
+    "vim-autoswap": {
+      "rev": "e587e4b14a605d8921942ba65a37583813289272",
+      "src": "https://github.com/gioele/vim-autoswap"
+    },
+    "vim-easymotion": {
+      "rev": "b3cfab2a6302b3b39f53d9fd2cd997e1127d7878",
+      "src": "https://github.com/easymotion/vim-easymotion"
+    },
+    "vim-expand-region": {
+      "rev": "966513543de0ddc2d673b5528a056269e7917276",
+      "src": "https://github.com/terryma/vim-expand-region"
+    },
+    "vim-fugitive": {
+      "rev": "3b753cf8c6a4dcde6edee8827d464ba9b8c4a6f0",
+      "src": "https://github.com/tpope/vim-fugitive"
+    },
+    "vim-go": {
+      "rev": "f4b4ba17035aebcd222df90375c1cbb1dc4d8c5b",
+      "src": "https://github.com/fatih/vim-go"
+    },
+    "vim-indent-guides": {
+      "rev": "a1e1390c0136e63e813d051de2003bf0ee18ae30",
+      "src": "https://github.com/preservim/vim-indent-guides"
+    },
+    "vim-javascript": {
+      "rev": "b26c9edb3563e02f5c0b20580f7cf9743e95b157",
+      "src": "https://github.com/pangloss/vim-javascript"
+    },
+    "vim-surround": {
+      "rev": "3d188ed2113431cf8dac77be61b842acb64433d9",
+      "src": "https://github.com/tpope/vim-surround"
+    },
+    "vim-vsnip": {
+      "rev": "9bcfabea653abdcdac584283b5097c3f8760abaa",
+      "src": "https://github.com/hrsh7th/vim-vsnip"
+    },
+    "vimproc.vim": {
+      "rev": "63a4ce0768c7af434ac53d37bdc1e7ff7fd2bece",
+      "src": "https://github.com/Shougo/vimproc.vim"
+    }
+  }
+}

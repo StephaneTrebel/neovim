@@ -1,3 +1,10 @@
+-- Activate smear_cursor
+require('smear_cursor').enabled = true
+
+-- Color scheme loaded after plugins
+-- Prepended with !silent to avoid showing errors when not installed
+vim.cmd('silent! colorscheme gruvbox')
+
 -- Give more space for displaying messages.
 vim.g.cmdheight=2
 
@@ -5,8 +12,17 @@ vim.g.cmdheight=2
 -- delays and poor user experience.
 vim.g.updatetime=300
 
+-- Set completeopt to have a better completion experience
+-- :help completeopt
+-- menuone: popup even when there's only one match
+-- noinsert: Do not insert text until a selection is made
+-- noselect: Do not select, force to select one from the menu
+-- updatetime: set updatetime for CursorHold
+vim.opt.completeopt = {'menuone', 'noselect', 'noinsert'}
+
+-- shortness: avoid showing extra messages when using completion
 -- Don't pass messages to |ins-completion-menu|.
-vim.opt.shortmess='c'
+vim.opt.shortmess = vim.opt.shortmess + { c = true}
 
 -- Activate FZF
 vim.g.runtimepath= {'~/.fzf'}
@@ -115,7 +131,8 @@ vim.g.autoswap_detect_tmux=1
 vim.opt.autoread=true
 -- Wait x milliseconds of inactivity to write the current buffer into a swap
 -- file, and to trigger CursorHold a event.
-vim.opt.updatetime=2000
+vim.opt.updatetime=300
+vim.api.nvim_set_option('updatetime', 300) 
 
 -- Default the unnamed (default) register to the '+' one which is the default
 -- X one. Other systems (Windows for sure) should not care if it's '+' or '*'
