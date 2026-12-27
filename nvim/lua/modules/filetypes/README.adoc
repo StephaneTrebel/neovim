@@ -1,0 +1,9 @@
+= File types and syntax
+
+When you open, create, or rename a file, the module treats `*.dockerfile` as `dockerfile`. It treats `*.bashrc` and `*.env*` as `sh`. The rules and syntax files for Jenkinsfile, VCL, and notes stay in `ftdetect/` and `syntax/`.
+
+Web syntax uses `typescript-vim`, `vim-javascript`, and `jsdoc-syntax.vim`. Markdown code blocks support `html`, `javascript`, and `bash`. The old Markdown rule sets `b:tw`, not the `textwidth` option.
+
+`markdown-preview.nvim` provides `:MarkdownPreview` and `:MarkdownPreviewStop` in Markdown buffers. The preview needs the plugin's browser app. This module does not build it.
+
+There are no custom shortcuts. See link:../conform/README.adoc[Conform] for formatting and link:../obsidian/README.adoc[Obsidian] for vault notes.

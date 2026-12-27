@@ -1,0 +1,15 @@
+= Git and merge conflicts
+
+`vim-fugitive` provides commands such as `:Git` and `:Gdiffsplit`. It has no custom shortcuts here.
+
+These commands edit the conflict markers in the buffer. The shortcuts are only set if Neovim is already in diff mode when the module runs `setup()`.
+
+[cols="1,2,2",options="header"]
+|===
+|Normal shortcut |Command |Action
+|`Space a` |`:CallMergeKeepLeft` |Keep the left side.
+|`Space u` |`:CallMergeKeepBoth` |Keep both sides.
+|`Space i` |`:CallMergeKeepRight` |Keep the right side.
+|===
+
+The `Space a` shortcut takes over from the editor shortcut in this case. Keeping the left side or both sides needs a `diff3` or `zdiff3` base section. If the section is missing, the command may change the buffer before it fails. See link:../../../../AUDIT.md[AUDIT.md] for the follow-up.

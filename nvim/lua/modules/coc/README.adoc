@@ -1,0 +1,37 @@
+= CoC
+
+`coc.nvim` provides completion, diagnostics, code navigation, and code actions. Each profile has its own extensions. This module does not reinstall them.
+
+To set up CoC on a fresh profile:
+
+. Install Node.js.
+. Start Neovim. If CoC reports that `build/index.js` is missing, follow the build instructions for the locked version of CoC.
+. Run `:CocList extensions` to check which extensions are installed.
+
+link:../../../coc-settings.json[`coc-settings.json`] stays in the main config folder. It sets `wgsl-analyzer` for WESL, Clippy for Rust, and French checks with LTeX for Markdown and AsciiDoc. It also sets emoji sources and lists folders CoC should ignore. Some actions need a language server or an extension. See link:../conform/README.adoc[Conform] for manual formatting.
+
+[cols="1,2,3",options="header"]
+|===
+|Mode |Shortcut |Action
+|Insert |`Tab` / `Shift-Tab` |Go to the next or previous CoC match. With the menu closed, `Tab` indents after a space or triggers completion. `Shift-Tab` acts like Backspace.
+|Insert |`Enter` |Accept the CoC match or start a new line.
+|Insert |`Ctrl-Space` / `Ctrl-j` |Trigger completion / expand a snippet or jump to its next field.
+|Normal, Visual, Insert |`Ctrl-f` / `Ctrl-b` |Scroll the CoC popup. In Insert mode without a popup, move right or left.
+|Normal |`[g` / `]g` |Go to the previous or next diagnostic.
+|Normal |`gd` / `gy` / `gr` |Go to the definition, go to the type definition, or show references.
+|Normal |`gi` |Show code actions at the cursor. This mapping replaces the earlier mapping for going to an implementation.
+|Normal |`K` / `gn` |Show docs or rename the symbol.
+|Normal |`Space h` |Toggle inlay hints.
+|Visual |`Space a` |Run a code action on the selection. In Normal mode, the editor or Git module takes over this key. Use `:CocList diagnostics` to see the list of diagnostics.
+|Normal |`Space a s` / `Space q f` |Show source actions or apply the first quick fix.
+|Normal, Visual |`Space r` |Show refactor actions for a range.
+|Normal |`Space r e` / `Space c l` |Show refactor actions or CodeLens actions.
+|Normal, Visual |`Ctrl-s` |Grow the selection using language server ranges.
+|Visual, Operator-pending |`if` / `af`, `ic` / `ac` |Select inside or around a function or class.
+|Normal |`Space e`, `Space c`, `Space o`, `Space s` |List extensions, commands, document symbols, or workspace symbols. The Rust module takes over `Space e` after you open a Rust file.
+|Normal |`Space j` / `Space k` / `Space p` |Go to the next or previous item, or reopen the last list.
+|===
+
+`Space r e` and `Space c l` are mapped, but their shorter keys use `nowait`. The shorter action can run before you press the last key.
+
+`:Fold` folds the buffer using ranges from the server. `:OR` organizes imports. On `CursorHold`, CoC highlights the current symbol and Neovim can show a diagnostic popup. The editor module sets the final backup options. Airline controls the status line shown on screen.

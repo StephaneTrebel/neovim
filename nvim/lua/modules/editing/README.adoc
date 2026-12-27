@@ -1,0 +1,21 @@
+= Editing and Vim search
+
+Search starts in _very magic_ mode. Searches ignore case unless the pattern contains a capital letter. Substitutions replace all matches on each line by default. `inccommand=nosplit` shows a preview as you type.
+
+If `rg` is installed, `:grep` uses `rg --vimgrep --smart-case --hidden`. For search pickers, see link:../telescope/README.adoc[Telescope].
+
+[cols="1,2,3",options="header"]
+|===
+|Mode |Shortcut or command |Action
+|Normal, Visual |`/` |Search with the `\v` prefix.
+|Normal |`s` |Jump to two letters with EasyMotion, even in another window. This replaces the built-in `s` key.
+|Normal, Visual |`+` / `_` |Grow or shrink the selection with `vim-expand-region`.
+|Normal |`ys`, `cs`, `ds` |Add, change, or delete a surround with `vim-surround`.
+|Visual |`S` |Wrap the selection with `vim-surround`.
+|Normal, Insert, Visual |`Tab ,` |Expand with Emmet. CoC still handles `Tab` on its own in Insert mode.
+|Insert |`imgr` / `slicomm` |Short forms for a slide image and a `TBD` comment.
+|Command |`:Subvert` / `:S` |Replace text in different forms of case with `vim-abolish`.
+|Command |`:I` |Fill a block with increasing values using VisIncr.
+|===
+
+`vimproc.vim` is listed as a plugin. It has no settings or shortcuts here.

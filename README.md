@@ -1,5 +1,6 @@
-# What's this ?
-My .nvim folder with every plugin I use and my own annotated init.vim file
+# Neovim configuration
+
+The [current guide](nvim/README.adoc) describes the Lua modules, installation with `vim.pack`, and keyboard shortcuts. The notes below describe the older VimScript setup and are kept for reference.
 
 # Requirements
 

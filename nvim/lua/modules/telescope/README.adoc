@@ -1,0 +1,20 @@
+= Telescope
+
+Use Telescope to search files, file contents, and open buffers. The module lists `telescope.nvim` and `plenary.nvim` as plugins. It calls `telescope.setup({})` and keeps the default settings.
+
+[cols="1,1,2",options="header"]
+|===
+|Mode |Shortcut |Action
+|Normal |`Space f` |Open a file with `find_files`.
+|Normal |`Space /` |Search file contents with `live_grep`.
+|Normal |`Space Space` |Find an open buffer with `buffers`.
+|===
+
+The pickers start from the current folder. Use `:Telescope` to see the other pickers.
+
+To use `live_grep`:
+
+. Install ripgrep so the `rg` command is available.
+. Press `Space /` in Neovim.
+
+The link:../fzf/README.adoc[fzf] module adds native sorting when its library is available. link:../obsidian/README.adoc[Obsidian] uses Telescope to search its vaults.

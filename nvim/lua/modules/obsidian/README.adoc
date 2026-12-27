@@ -1,0 +1,20 @@
+= Obsidian
+
+The community fork uses the package name `obsidian-community.nvim`. The vaults `perso`, `vibe-coding`, `les-aventures-de-michel`, and `gt-software` are listed in link:init.lua[`init.lua`]. Daily notes go in `dailies/` and use the `daily-notes` tag.
+
+The module uses link:../telescope/README.adoc[Telescope] for search. The built-in `obsidian-ls` server handles native completion in notes. The fork uses `vim.ui.open` to open URLs and attachments. This module sets `conceallevel` to `2` when you enter a note. It restores the previous value when you leave.
+
+[cols="1,1,2",options="header"]
+|===
+|Mode |Command or shortcut |Action
+|Command |`:Obsidian today` |Open or create the daily note.
+|Command |`:Obsidian quick_switch` |Find a note in the vault.
+|Command |`:Obsidian search` |Search for text in the vault.
+|Command |`:Obsidian follow_link` |Follow the link under the cursor.
+|Normal, in a note |`Enter` |Run the fork's action for the link or item under the cursor.
+|Normal, in a note |`[o` / `]o` |Go to the previous or next link.
+|Normal, in a note |`Ctrl-a` / `Ctrl-x` |Increase or decrease the value under the cursor, depending on the item.
+|Insert |`Ctrl-y` |Accept a match from Neovim's native completion menu.
+|===
+
+The note shortcuts are set by the fork for each note buffer. The module does not add more shortcuts. Use `:Obsidian …` instead of old commands such as `:ObsidianToday`, which are disabled.

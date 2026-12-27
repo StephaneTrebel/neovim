@@ -1,0 +1,9 @@
+= Appearance
+
+Gruvbox uses true color and a dark background. `smear-cursor.nvim` animates the cursor. Airline shows the status line. It takes over from the status line set by CoC. Indent guides are available, but this module does not turn them on at startup.
+
+The setup shows relative line numbers and wraps long lines on screen. It sets `textwidth=0` and `formatoptions=qrn1`. It marks column 85 and shows trailing spaces.
+
+`vim.g.cmdheight` is an old setting here. It does not change the Neovim `cmdheight` option.
+
+The module does not add its own shortcuts. In Normal mode, `vim-indent-guides` provides `Space i g` to toggle indent guides. You can also use `:IndentGuidesToggle`, `:IndentGuidesEnable`, and `:IndentGuidesDisable`.

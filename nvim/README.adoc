@@ -1,0 +1,70 @@
+= Neovim configuration
+:toc:
+
+This is a personal Lua setup for Neovim 0.12.2 or later. The leader key is `Space`.
+Each module documents its settings and shortcuts next to its code.
+
+== How the setup works
+
+link:init.lua[`init.lua`] lists the modules in load order.
+Each module has an `init.lua` and a `README.adoc` in `lua/modules/<name>/`.
+At startup, `init.lua` follows these steps:
+
+. Set the leader key.
+. Load the modules, collect their `plugins` lists, and run any `before_pack()` functions.
+. Call `vim.pack.add` once. link:nvim-pack-lock.json[`nvim-pack-lock.json`] records the exact plugin versions.
+. Run each module's `setup()` function in order, if it has one. This sets options and adds commands and shortcuts.
+
+Use `before_pack()` for work that must happen before plugin setup. The fzf module registers its build hook there, and the WESL module adds its local runtime. The fzf module connects to Telescope after Telescope runs `setup()`. Obsidian then uses Telescope for search.
+
+Files that need a fixed location stay in the main config folder. This includes `colors/`, `ftdetect/`, `syntax/`, `spell/`, and link:coc-settings.json[`coc-settings.json`]. The old `plug.vim` files are not used at startup.
+
+== Modules
+
+[cols="1,3",options="header"]
+|===
+|Module |What it does
+|link:lua/modules/editor/README.adoc[Editor] |Basic settings, shortcuts for buffers, windows, and tabs, plus backup and recovery.
+|link:lua/modules/appearance/README.adoc[Appearance] |Gruvbox, Airline, cursor animation, and indent guides.
+|link:lua/modules/editing/README.adoc[Editing] |Vim search, EasyMotion jumps, substitutions, surrounds, and Emmet.
+|link:lua/modules/filetypes/README.adoc[File types] |Extra file type rules, web syntax, and Markdown preview.
+|link:lua/modules/telescope/README.adoc[Telescope] |Search files, file contents, and open buffers.
+|link:lua/modules/fzf/README.adoc[fzf] |Build and use the native sorter for Telescope when available.
+|link:lua/modules/conform/README.adoc[Conform] |Run formatters by file type.
+|link:lua/modules/coc/README.adoc[CoC] |Completion, code navigation, diagnostics, and code actions.
+|link:lua/modules/rust/README.adoc[Rust] |`rustaceanvim` and a shortcut to explain errors with CoC.
+|link:lua/modules/wesl/README.adoc[WESL] |Local runtime and parser. CoC configures the language server.
+|link:lua/modules/git/README.adoc[Git] |Fugitive and commands to resolve merge conflicts.
+|link:lua/modules/obsidian/README.adoc[Obsidian] |Vaults, daily notes, links, and completion.
+|===
+
+== Add a module
+
+. Create `init.lua` and `README.adoc` in `lua/modules/<name>/`.
+. Add the module name to link:init.lua[`init.lua`] and link its README in the table above.
+. Put normal setup code in `setup()`. Use `before_pack()` only for work that must happen before `vim.pack.add`.
+. Declare each plugin once. List any other modules this module needs in its README.
+
+== Disable a module
+
+. Read the module's README to see which other modules need it.
+. Remove its name from link:init.lua[`init.lua`].
+. Restart Neovim and check that the other modules still work.
+
+This does not uninstall plugins. Use `:verbose nmap`, `:verbose imap`, or `:verbose xmap` with a key to see which mapping is active.
+
+== Install and test
+
+. Install Git and Neovim 0.12.2 or later.
+. Point the Neovim config folder (`~/.config/nvim` on this machine) to this folder.
+. Start Neovim. `vim.pack` installs the plugins on the first run.
+. Check the module guides for extra tools. Telescope uses `rg`. The native fzf sorter needs a C compiler and `make`. Conform needs external formatters. CoC needs Node.js.
+. If you install CoC on a fresh profile, check the link:lua/modules/coc/README.adoc[CoC guide]. The locked version may need to be built.
+
+To test a change without touching your current profile:
+
+. Copy this config into a test folder.
+. Set separate XDG config, data, state, and cache folders for the test.
+. Start Neovim in that test environment.
+
+See link:../AUDIT.md[AUDIT.md] for the audit and cleanup steps.

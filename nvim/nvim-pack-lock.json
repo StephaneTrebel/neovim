@@ -8,9 +8,9 @@
       "rev": "6bfddcad5660c38eadc6896f2d788f2158ae2f0a",
       "src": "https://github.com/neoclide/coc.nvim"
     },
-    "editorconfig-vim": {
-      "rev": "c0227885a06b155d5aa5465e08b9800e8c939f70",
-      "src": "https://github.com/editorconfig/editorconfig-vim"
+    "conform.nvim": {
+      "rev": "d016443b1275c990cb7b278777e1129ee403191f",
+      "src": "https://github.com/stevearc/conform.nvim"
     },
     "emmet-vim": {
       "rev": "92ef2f74f4093edc99db5e9e4cf7e40116a85bd6",
@@ -28,25 +28,9 @@
       "rev": "a923f5fc5ba36a3b17e289dc35dc17f66d0548ee",
       "src": "https://github.com/iamcco/markdown-preview.nvim"
     },
-    "neoformat": {
-      "rev": "9d95e5ca3ab263363758d5b1d7a174a30556ab2d",
-      "src": "https://github.com/sbdchd/neoformat"
-    },
-    "nerdcommenter": {
-      "rev": "a462bbda1e26f44fb3d3eb9d9d1c6a07aa98e665",
-      "src": "https://github.com/scrooloose/nerdcommenter"
-    },
-    "nerdtree": {
-      "rev": "690d061b591525890f1471c6675bcb5bdc8cdff9",
-      "src": "https://github.com/scrooloose/nerdtree"
-    },
-    "nerdtree-buffer-ops": {
-      "rev": "49ef5873c9b432300a705a91acc1be1bd746140d",
-      "src": "https://github.com/PhilRunninger/nerdtree-buffer-ops"
-    },
-    "obsidian.nvim": {
-      "rev": "726b60c89f4bafef267a714ea1faa1335bdd414a",
-      "src": "https://github.com/epwalsh/obsidian.nvim"
+    "obsidian-community.nvim": {
+      "rev": "15af492b64f4677959fe95008f1d5b782fe1f86a",
+      "src": "https://github.com/obsidian-nvim/obsidian.nvim"
     },
     "plenary.nvim": {
       "rev": "74b06c6c75e4eeb3108ec01852001636d85a932b",
@@ -61,8 +45,12 @@
       "rev": "9e9378d6ee34bb3782e0e8c63d9ec8ca618b479b",
       "src": "https://github.com/sphamba/smear-cursor.nvim"
     },
+    "telescope-fzf-native.nvim": {
+      "rev": "b25b749b9db64d375d782094e2b9dce53ad53a40",
+      "src": "https://github.com/nvim-telescope/telescope-fzf-native.nvim"
+    },
     "telescope.nvim": {
-      "rev": "7d324792b7943e4aa16ad007212e6acc6f9fe335",
+      "rev": "1e1bab730218eaf97fce743be3f56e51075928ac",
       "src": "https://github.com/nvim-telescope/telescope.nvim"
     },
     "typescript-vim": {
@@ -92,10 +80,6 @@
     "vim-fugitive": {
       "rev": "3b753cf8c6a4dcde6edee8827d464ba9b8c4a6f0",
       "src": "https://github.com/tpope/vim-fugitive"
-    },
-    "vim-go": {
-      "rev": "f4b4ba17035aebcd222df90375c1cbb1dc4d8c5b",
-      "src": "https://github.com/fatih/vim-go"
     },
     "vim-indent-guides": {
       "rev": "a1e1390c0136e63e813d051de2003bf0ee18ae30",

@@ -1,0 +1,12 @@
+= WESL
+
+The module adds `~/projets/perso/nvim-wesl-syntax` to the front of `runtimepath` before plugins load. It only does this if `plugin/wesl.lua` exists.
+
+To set up WESL:
+
+. Put the local syntax plugin in `~/projets/perso/nvim-wesl-syntax`. Check that it contains `plugin/wesl.lua`.
+. Install the parser and its queries under `stdpath('data') .. '/site'`.
+. Make `wgsl-analyzer` available to Neovim. Its settings are in link:../../../coc-settings.json[`coc-settings.json`] and use link:../coc/README.adoc[CoC].
+. Open a `wesl` file in a project with a `wesl.toml` file. CoC needs `wesl.toml` to find the project root.
+
+This module has no shortcuts of its own. Use the CoC shortcuts.

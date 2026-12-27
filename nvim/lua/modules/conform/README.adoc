@@ -1,0 +1,29 @@
+= Conform
+
+Conform formats only when you ask for it. It does not format on save. It does not fall back to a language server or use a default formatter for unlisted file types.
+
+[cols="2,3",options="header"]
+|===
+|File types |Formatter
+|JavaScript, JSX, TypeScript, TSX, JSON, HTML, CSS, SCSS, YAML |`prettier`. The copy from the project comes first. If it is not available, Conform checks the `PATH`.
+|Lua |`lua-format`.
+|Rust |`rustfmt`. It uses the edition from the Cargo manifest or workspace. If it cannot find one, it uses Conform's default, 2021.
+|===
+
+There is no formatter set for C++, Terraform, Python, SVG, or JSONC. Without a formatter, Conform does not trim spaces or change alignment.
+
+To set up the formatters:
+
+. Install the tools you need from the table above. Conform does not install them.
+. Run `:ConformInfo` to check which tools Neovim can use for the current buffer.
+
+[cols="1,1,2",options="header"]
+|===
+|Mode |Shortcut or command |Action
+|Normal |`Space b` |Format the buffer.
+|Visual |`Space b` |Format the selection.
+|Command |`:Format` |Format the buffer.
+|Command |`:ConformInfo` |Show detected formatters and whether they are available.
+|===
+
+link:../coc/README.adoc[CoC] keeps code navigation and code actions. It no longer provides the custom formatting shortcuts.

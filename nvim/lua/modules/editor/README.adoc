@@ -1,0 +1,20 @@
+= Editor: buffers, windows, and state
+
+The default indent is two spaces. Built-in EditorConfig can override it. The module uses the system clipboard (`unnamedplus`) and reloads files that change on disk. Built-in completion does not insert or preselect a match. CoC has its own completion keys.
+
+Undo history is saved across sessions. Backups go in `~/.vim/backup`, swap files in `~/.vim/swap`, and undo files in `~/.vim/undo`. `vim-autoswap` detects tmux. The active `updatetime` value is 300 ms.
+
+`vim.g.modelines` is a variable, not a Neovim option. It does not turn off modelines. The built-in comment keys `gc` and `gcc` do not need a plugin.
+
+[cols="1,2,3",options="header"]
+|===
+|Mode |Shortcut |Action
+|Normal |`Space q` |Close the current buffer with `:bw`.
+|Normal |`Space w` |Save the current buffer.
+|Normal |`Space a` |Switch to the previous buffer with `:b#`. The Git module may take over this key in diff mode.
+|Normal |`Space v` |Select lines from the cursor to the end of the last change (`V`, then jump to mark `]`).
+|Normal |`Space ,` |Clear search highlights.
+|Normal |`Space` + arrow key |Move to the window in that direction.
+|Normal |`F2` / `F3` |Go to the previous or next tab.
+|Visual |`Space p` |Paste over the selection without changing the paste register.
+|===

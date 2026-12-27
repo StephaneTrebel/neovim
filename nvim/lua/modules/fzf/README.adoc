@@ -1,0 +1,12 @@
+= fzf-native
+
+`telescope-fzf-native.nvim` uses the fzf algorithm to sort Telescope results. It is not the `fzf` command-line tool. This module does not add a `:FZF` command.
+
+To use the native sorter on a new install:
+
+. Install `make` and a C compiler.
+. Start Neovim. The module runs `make` in the plugin folder during installation. It also runs `make` on plugin updates.
+
+`before_pack()` sets up the `PackChanged` hook before plugin installation. If the build fails, Neovim shows a warning. `setup()` tries to load the extension after link:../telescope/README.adoc[Telescope] is set up. Without the library, Telescope uses its default sorter.
+
+This module has no shortcuts of its own. Use the Telescope pickers.
