@@ -1,5 +1,5 @@
 = Rust
 
-The module uses `rustaceanvim` in the `^9` version range. The `coc-rust-analyzer` extension may also be installed in the local profile. The module does not change which servers run. `rust-analyzer.check.command` is set to `clippy` in link:../../../coc-settings.json[`coc-settings.json`]. link:../conform/README.adoc[Conform] runs `rustfmt`.
+link:../coc/README.adoc[CoC] is the only language client for Rust in this setup. It uses the `coc-rust-analyzer` extension from the local profile. This module does not start a second server. `rust-analyzer.check.command` is set to `clippy` in link:../../../coc-settings.json[`coc-settings.json`]. link:../conform/README.adoc[Conform] runs `rustfmt`.
 
 In Normal mode, `Space e` runs `:CocCommand rust-analyzer.explainError` after you open a Rust buffer. This needs the CoC Rust extension. The shortcut is global. It replaces the CoC extensions shortcut even after you leave the Rust buffer. You can still run `:CocList extensions` directly.

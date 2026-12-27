@@ -12,6 +12,7 @@ Audit du 27 décembre 2026, sur Neovim 0.12.2. « Usage détecté » décrit la 
 | Fork communautaire Obsidian (`obsidian-community.nvim`) | Quatre espaces, notes quotidiennes, suivi de liens. | Fork testé sur un coffre factice, mêmes espaces et daily notes, Telescope comme picker. Utiliser `:Obsidian today`, `:Obsidian quick_switch`, etc. La complétion de liens utilise le LSP natif du fork dans les coffres ; `Ctrl-y` accepte la suggestion native. |
 | Conform à la place de Neoformat | Formateurs et replis en doublon avec CoC. | `Espace b` (buffer ou sélection) et `:Format`. Prettier du projet en priorité pour JS/JSX, TS/TSX, JSON, HTML, CSS/SCSS et YAML ; `lua-format` pour Lua ; `rustfmt` selon Cargo pour Rust. Pas de C++, Terraform, Python, SVG, JSONC ni de repli global ou LSP ; pas de formatage automatique ajouté. CoC reste en place hors formatage manuel et `formatexpr` TS/JSON. |
 | Go | Ancienne couche `vim-go`, `gopls` et `GoFmt`. | Configuration retirée ; détection et syntaxe natives conservées. |
+| `coc-rust-analyzer` | Navigation, diagnostics et actions Rust via CoC. | `rustaceanvim` retiré pour ne pas lancer deux serveurs. Clippy, `Espace e` et le formatage par Conform sont conservés. |
 
 ## Priorité 1 — réparer ce qui gêne déjà
 
@@ -40,7 +41,6 @@ Audit du 27 décembre 2026, sur Neovim 0.12.2. « Usage détecté » décrit la 
 
 | Plugin actuel | Usage détecté | Changement possible |
 | --- | --- | --- |
-| `coc-rust-analyzer` + `rustaceanvim` | Deux routes configurées pour Rust ; Clippy, hints et explication d’erreurs à préserver. | **Remplacement ciblé :** essayer Rust via `rustaceanvim` seul, puis retirer l’extension CoC si le parcours fonctionne. Ne pas migrer TS/Vue en même temps. |
 | `coc-tsserver`, `coc-volar`, `coc-json`, `coc-ltex`, `coc-python`, `coc-pairs`, `coc-emoji` | Extensions détectées sur la machine ; seulement certaines sont configurées dans le dépôt. LTeX est configuré en français pour Markdown/AsciiDoc. | **Conserver** TS/Vue et LTeX jusqu’à validation de leur remplacement. Vérifier l’usage de Python, des paires et des emojis avant de retirer quoi que ce soit. Tester la complétion native avant d’ajouter un autre moteur si CoC est remplacé. |
 | Plugin local WESL + CoC | Détection WESL et parser local ; `wgsl-analyzer` sous racine `wesl.toml`. | **Conserver** ; documenter l’installation du parser et la condition de racine. |
 | EasyMotion | `s` déclenche le saut à deux caractères et remplace la commande native. | **Conserver** si le geste est acquis ; sinon récupérer `s`. [Flash](https://github.com/folke/flash.nvim) n’est utile que si la navigation étiquetée te manque. |
@@ -48,6 +48,8 @@ Audit du 27 décembre 2026, sur Neovim 0.12.2. « Usage détecté » décrit la 
 | `markdown-preview.nvim` | Aperçu navigateur activable en Markdown ; binaire local présent. | **Conserver** si l’aperçu navigateur sert. Sinon **supprimer**, ou essayer un rendu dans Neovim si c’est le besoin réel. |
 
 ## À l’intégration, puis purge locale à la fin
+
+Pour le changement Rust, après intégration, désinstaller le paquet devenu inactif avec `:lua vim.pack.del({ 'rustaceanvim' })`. Ne pas retirer `coc-rust-analyzer`.
 
 - Sur un profil qui possède déjà Telescope, lancer `:lua vim.pack.update({ 'telescope.nvim' })` et valider la mise à jour, puis redémarrer : Neovim 0.12.2 n’aligne pas automatiquement le checkout installé sur la révision du lockfile. La révision testée contient le [correctif du previewer](https://github.com/nvim-telescope/telescope.nvim/commit/1e1bab730218eaf97fce743be3f56e51075928ac).
 - Lors de la purge finale, supprimer avec `vim.pack.del` les copies devenues inactives encore présentes : `vim-go`, `editorconfig-vim`, `nerdcommenter`, `nerdtree`, `nerdtree-buffer-ops`, `neoformat`, `obsidian.nvim` (l’ancien ; ne pas supprimer `obsidian-community.nvim`). Neovim peut recréer les entrées du verrou tant que les répertoires sont sur disque.

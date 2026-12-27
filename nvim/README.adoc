@@ -32,7 +32,7 @@ Files that need a fixed location stay in the main config folder. This includes `
 |link:lua/modules/fzf/README.adoc[fzf] |Build and use the native sorter for Telescope when available.
 |link:lua/modules/conform/README.adoc[Conform] |Run formatters by file type.
 |link:lua/modules/coc/README.adoc[CoC] |Completion, code navigation, diagnostics, and code actions.
-|link:lua/modules/rust/README.adoc[Rust] |`rustaceanvim` and a shortcut to explain errors with CoC.
+|link:lua/modules/rust/README.adoc[Rust] |Rust language support through CoC and a shortcut to explain errors.
 |link:lua/modules/wesl/README.adoc[WESL] |Local runtime and parser. CoC configures the language server.
 |link:lua/modules/git/README.adoc[Git] |Fugitive and commands to resolve merge conflicts.
 |link:lua/modules/obsidian/README.adoc[Obsidian] |Vaults, daily notes, links, and completion.
